@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useState, useEffect, useMemo } from "react";
 import {
   Sun,
@@ -251,77 +252,15 @@ function CategoryIcon({ name, className = "w-5 h-5" }) {
   }
 }
 
-/**
- * Componente da logo SENAI HUB ("SENAiHUB - Inovação e Tecnologia")
- * Tenta carregar a imagem anexada `image_07cdaf.png` e possui fallback vetorial idêntico
- * com cores institucionais (#003380 azul marinho e #E85013 laranja) para qualquer ambiente e impressão.
- */
-function SenaiHubLogo({ darkMode = false, className = "" }) {
-  const [imgFailed, setImgFailed] = useState(false);
-
+function SenaiHubLogo() {
   return (
-    <div
-      className={`inline-flex items-center select-none ${className}`}
-      aria-label="SENAiHUB - Inovação e Tecnologia"
-    >
-      {!imgFailed ? (
-        <img
-          src="image_07cdaf.png"
-          alt="SENAiHUB - Inovação e Tecnologia"
-          onError={() => setImgFailed(true)}
-          className="h-9 sm:h-10 w-auto max-w-[210px] object-contain rounded-md bg-white px-2 py-0.5 shadow-2xs"
-        />
-      ) : (
-        <svg
-          viewBox="0 0 260 64"
-          className="h-9 sm:h-10 w-auto rounded-md bg-white px-2.5 py-1 shadow-2xs"
-          role="img"
-          aria-label="SENAiHUB - Inovação e Tecnologia"
-        >
-          {/* Marca SENAi em azul marinho (#003380) com acento superior do 'i' em laranja (#E85013) */}
-          <text
-            x="4"
-            y="38"
-            fill="#003380"
-            fontFamily="Arial, Helvetica, sans-serif"
-            fontWeight="900"
-            fontStyle="italic"
-            fontSize="33"
-            letterSpacing="-1.2"
-          >
-            SENAi
-          </text>
-          {/* Ponta superior inclinada do 'i' em laranja #E85013 */}
-          <polygon points="115,9 125,9 120,17 112,17" fill="#E85013" />
-          {/* HUB em laranja #E85013 */}
-          <text
-            x="127"
-            y="38"
-            fill="#E85013"
-            fontFamily="Arial, Helvetica, sans-serif"
-            fontWeight="900"
-            fontStyle="italic"
-            fontSize="33"
-            letterSpacing="-1"
-          >
-            HUB
-          </text>
-          {/* Subtítulo "Inovação e Tecnologia" */}
-          <text
-            x="6"
-            y="55"
-            fill={darkMode ? "#334155" : "#475569"}
-            fontFamily="Arial, Helvetica, sans-serif"
-            fontWeight="600"
-            fontStyle="italic"
-            fontSize="12.5"
-            letterSpacing="0.3"
-          >
-            Inovação e Tecnologia
-          </text>
-        </svg>
-      )}
-    </div>
+    <img
+      src="/logo-senai-hub.webp"
+      alt="SENAI Hub · Inovação e Tecnologia"
+      width={252}
+      height={73}
+      className="h-11 w-auto shrink-0 rounded-md bg-white px-2 py-1 sm:h-14"
+    />
   );
 }
 
@@ -794,13 +733,13 @@ export default function Checklist() {
         <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
           {/* Topo do cabeçalho com a logo do SENAI HUB */}
           <div className="mb-2.5 flex items-center justify-between border-b border-slate-200/70 pb-2 dark:border-slate-800/80">
-            <SenaiHubLogo darkMode={darkMode} />
+            <SenaiHubLogo />
             <span className={`text-[11px] font-semibold uppercase tracking-wider ${themeClasses.mutedText}`}>
               Área de Energia • Solar Fotovoltaico
             </span>
           </div>
 
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className={`grid items-center gap-4 rounded-2xl p-4 sm:grid-cols-[1.1fr_1fr] sm:gap-6 sm:p-5 ${themeClasses.card}`}>
             {/* Título e norma de referência */}
             <div className="flex items-start gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-slate-950 shadow-sm">
@@ -818,8 +757,19 @@ export default function Checklist() {
               </div>
             </div>
 
+            <div className="relative h-40 overflow-hidden rounded-xl sm:h-48">
+              <Image
+                src="/inspecao-fotovoltaica.webp"
+                alt="Técnico preenchendo um checklist ao lado de módulos fotovoltaicos"
+                fill
+                unoptimized
+                loading="eager"
+                className="object-cover object-[center_45%]"
+              />
+            </div>
+
             {/* Controles rápidos de exibição, relatório e nova obra */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
               <button
                 type="button"
                 onClick={() =>
@@ -1636,7 +1586,7 @@ export default function Checklist() {
               Boas práticas de segurança (NR-10 / NR-35), qualidade de execução e ensaios (ABNT NBR 16274)
             </p>
           </div>
-          <SenaiHubLogo darkMode={false} />
+          <SenaiHubLogo />
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3 rounded-lg border border-slate-300 p-3 text-xs">
