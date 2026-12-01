@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import InstallButton from "./InstallButton";
 import React, { useState, useEffect, useMemo } from "react";
 import {
   Sun,
@@ -770,6 +771,7 @@ export default function Checklist() {
 
             {/* Controles rápidos de exibição, relatório e nova obra */}
             <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
+              <InstallButton />
               <button
                 type="button"
                 onClick={() =>
